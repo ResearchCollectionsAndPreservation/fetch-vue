@@ -435,7 +435,7 @@ export const useOptionStore = defineStore('option-store', {
     },
     async getBarcodeType (id) {
       try {
-        const res = await this.$api.get(`${inventoryServiceApi.barcodeTypes}${id}`)
+        const res = await this.$api.get(`${inventoryServiceApi.barcodeTypes}/${id}`)
         this.barcodeTypes = [res.data]
       } catch (error) {
         throw error
@@ -443,7 +443,7 @@ export const useOptionStore = defineStore('option-store', {
     },
     async patchBarcodeType (payload) {
       try {
-        const res = await this.$api.patch(`${inventoryServiceApi.barcodeTypes}${payload.id}`, payload)
+        const res = await this.$api.patch(`${inventoryServiceApi.barcodeTypes}/${payload.id}`, payload)
         this.barcodeTypes[this.barcodeTypes.findIndex(bt => bt.id == payload.id)] = res.data
       } catch (error) {
         throw error
