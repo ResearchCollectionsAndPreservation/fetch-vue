@@ -364,7 +364,7 @@ export const useOptionStore = defineStore('option-store', {
     },
     async patchPriority (payload) {
       try {
-        const res = await this.$api.patch(`${inventoryServiceApi.requestsPriorities}${payload.id}`, payload)
+        const res = await this.$api.patch(`${inventoryServiceApi.requestsPriorities}/${payload.id}`, payload)
 
         this.requestsPriorities[this.requestsPriorities.findIndex(p => p.id == payload.id)] = res.data
       } catch (error) {
@@ -373,7 +373,7 @@ export const useOptionStore = defineStore('option-store', {
     },
     async deletePriority (id) {
       try {
-        await this.$api.delete(`${inventoryServiceApi.requestsPriorities}${id}`)
+        await this.$api.delete(`${inventoryServiceApi.requestsPriorities}/${id}`)
         this.requestsPriorities = this.requestsPriorities.filter(p => p.id !== id)
       } catch (error) {
         throw error
@@ -392,7 +392,7 @@ export const useOptionStore = defineStore('option-store', {
     },
     async patchDeliveryLocation (payload) {
       try {
-        const res = await this.$api.patch(`${inventoryServiceApi.requestsLocations}${payload.id}`, payload)
+        const res = await this.$api.patch(`${inventoryServiceApi.requestsLocations}/${payload.id}`, payload)
         this.requestsLocations[this.requestsLocations.findIndex(l => l.id == payload.id)] = res.data
       } catch (error) {
         throw error
@@ -400,7 +400,7 @@ export const useOptionStore = defineStore('option-store', {
     },
     async deleteDeliveryLocation (id) {
       try {
-        await this.$api.delete(`${inventoryServiceApi.requestsLocations}${id}`)
+        await this.$api.delete(`${inventoryServiceApi.requestsLocations}/${id}`)
         this.requestsLocations = this.requestsLocations.filter(l => l.id !== id)
       } catch (error) {
         throw error
@@ -419,7 +419,7 @@ export const useOptionStore = defineStore('option-store', {
     },
     async patchRequestType (payload) {
       try {
-        const res = await this.$api.patch(`${inventoryServiceApi.requestsTypes}${payload.id}`, payload)
+        const res = await this.$api.patch(`${inventoryServiceApi.requestsTypes}/${payload.id}`, payload)
         this.requestsTypes[this.requestsTypes.findIndex(t => t.id == payload.id)] = res.data
       } catch (error) {
         throw error
@@ -427,7 +427,7 @@ export const useOptionStore = defineStore('option-store', {
     },
     async deleteRequestType (id) {
       try {
-        await this.$api.delete(`${inventoryServiceApi.requestsTypes}${id}`)
+        await this.$api.delete(`${inventoryServiceApi.requestsTypes}/${id}`)
         this.requestsTypes = this.requestsTypes.filter(t => t.id !== id)
       } catch (error) {
         throw error
